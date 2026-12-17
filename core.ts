@@ -13,6 +13,15 @@ type Sign = 1 | -1
 interface Dictionary<T> {
     [key: string]: T
 }
+
+namespace Dictionary {
+    export function forEach<T>(dictionary: Dictionary<T>, handler: (value: T) => void) {
+        const keys = Object.keys(dictionary)
+        for (let key of keys) {
+            handler(dictionary[key])
+        }
+    }
+}
 interface ManagedReference<T> {
     value: T | undefined
 }

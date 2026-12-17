@@ -9,7 +9,7 @@ interface Vector2 {
 
 namespace Vector2 {
 
-    let config: CoordinateConfig = Coordinates.defaultConfig
+    let config: CoordConfig = CoordConfig.defaultConfig
 
     interface Readonly {
         readonly x: number
@@ -25,7 +25,7 @@ namespace Vector2 {
     const _leftUp: Vector2 = { x: -config.axisX, y: config.axisY }
     const _leftDown: Vector2 = { x: -config.axisX, y: -config.axisY }
 
-    export function setConfig(coordConfig: CoordinateConfig){
+    export function setConfig(coordConfig: CoordConfig){
         config = coordConfig
 
         mutateRaw(_right, config.axisX, 0)
@@ -133,7 +133,7 @@ namespace Vector2 {
         b: Vector2,
         orientation?: Sign
     ): number {
-        if(orientation === undefined) orientation = Coordinates.getOrientation(config)
+        if(orientation === undefined) orientation = CoordConfig.getOrientation(config)
         return crossRaw(a.x, a.y, b.x, b.y, orientation)
     }
     export function crossRaw(
@@ -143,7 +143,7 @@ namespace Vector2 {
         by: number,
         orientation?: Sign
     ): number {
-        if(orientation === undefined) orientation = Coordinates.getOrientation(config)
+        if(orientation === undefined) orientation = CoordConfig.getOrientation(config)
         return orientation * (ax * by - ay * bx)
     }
 

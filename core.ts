@@ -19,23 +19,53 @@ interface ManagedReference<T> {
 interface ValidityProvider<T> {
     isValid(object: T): boolean
 }
-interface CoordinateConfig {
+
+/**
+ * EXPERIMENTAL
+ * 
+ */
+interface _EDictionary<K, V> {
+    dictionary: Dictionary<V>
+    a: V[]
+    b: K[]
+
+}
+
+interface CoordConfig {
     originX: number
     originY: number
     axisX: Sign
     axisY: Sign
 }
+namespace CoordConfig {
 
-namespace Coordinates {
-
-    export const defaultConfig: CoordinateConfig = {
+    /**
+     * The standard Configuration of coordinates:
+     * Origin: (0, 0)
+     * Axes: (1, 1)
+     */
+    export const defaultConfig: CoordConfig = {
         originX: 0,
         originY: 0,
         axisX: 1,
         axisY: 1
     }
+
+    export function create(
+        originX: number, 
+        originY: number, 
+        axisX: Sign, 
+        axisY: Sign
+    ): CoordConfig {
+        return {
+            originX,
+            originY,
+            axisX,
+            axisY
+        }
+    }
     
-    export function getOrientation(config: CoordinateConfig): Sign {
+    export function getOrientation(config: CoordConfig): Sign {
         return (config.axisX * config.axisY) as Sign
     }
 }

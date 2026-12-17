@@ -62,11 +62,7 @@ namespace Vector2 {
         v.x = x
         v.y = y
     }
-    console.log(right.x + ", " + right.y)
 
-    mutateRaw(right as Vector2, 5, 10)
-
-    console.log(right.x + ", " + right.y)
     export function equals(a: Vector2, b: Vector2): boolean {
         return a.x === b.x && a.y === b.y
     }
